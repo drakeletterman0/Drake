@@ -1,6 +1,6 @@
 # What If Doodles — daily Shorts pipeline
 
-Everything a fresh session needs to make, check and schedule the day's 3 Shorts for the
+Everything a fresh session needs to make, check and schedule the day's 4 Shorts for the
 YouTube channel "What If Doodles" (Windsor.ai YouTube account id `219253`).
 
 ## Setup (fresh session)
@@ -13,7 +13,7 @@ mkdir -p /home/claude/vo /home/claude/out
 ```
 Chrome is at `/usr/bin/google-chrome` (render2.py uses it). ffmpeg is installed.
 
-New build dir for each video (N = 1, 2, 3):
+New build dir for each video (N = 1, 2, 3, 4):
 ```
 mkdir /home/claude/buildN && cd /home/claude/buildN
 cp ../base/index.html ../base/package.json ../base/rig.js ../base/world.js . && ln -s ../base/node_modules node_modules
@@ -35,7 +35,7 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
    (investigate any 'flat' frame and any 'jump' that is not a shot boundary or flash; avoid
    full-screen strobing), and a contact sheet of the final MP4.
 5. Never ask the owner for approval — he approves everything. Just do it and report.
-6. Post 3 a day at the best times: 10:20 AM, 3:20 PM, 5:30 PM America/Denver.
+6. Post 4 a day (since Dec 19, 2026) at the best times: 10:20 AM, 12:40 PM, 3:20 PM, 5:30 PM America/Denver.
 7. Give scripts in code blocks when reporting.
 
 ## Standing What-If script prompt
@@ -73,5 +73,5 @@ Copy the MP4 to `videos/<slug>.mp4` in this repo, commit, push. Then Windsor
 `youtube_upload_video`: account 219253, video_url
 `https://raw.githubusercontent.com/drakeletterman0/Drake/main/videos/<slug>.mp4`, title, description
 (+ `#shorts #whatif ...`), tags, category_id 27, made_for_kids false, privacy_status private,
-publish_at `<date>T10:20:00-07:00` / `T15:20:00-07:00` / `T17:30:00-07:00`. YouTube makes it public
+publish_at `<date>T10:20:00-07:00` / `T12:40:00-07:00` / `T15:20:00-07:00` / `T17:30:00-07:00`. YouTube makes it public
 at that time. Then append the date to `schedule_log.txt` and titles to `topics_used.txt`, commit, push.
