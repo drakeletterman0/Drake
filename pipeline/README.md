@@ -101,6 +101,31 @@ ElevenLabs `creative_generate_speech`: voice Roger (voice_id `CwhRBWXzGAHq8TQ4Fs
 download `.generation_links[0].download_url` with curl). If the VO is too long, speed it with
 ffmpeg atempo (≤1.05) and divide the word timings by the same factor.
 
+## ANIMATION KIT v3 (since Dec 18, 2026 — use this for every new video)
+The owner's flat2d-shorts-kit v3 is in `pipeline/kit3` (read `kit3/README.md` first: character rules,
+lip sync, QUALITY GATE — all are hard rules). The old `base` + `kit2` files are legacy; don't use them
+for new videos.
+Setup (once per session): `cp -r pipeline/kit3 /home/claude/kit3 && cd /home/claude/kit3/build && npm i`
+Per video (build dir /home/claude/bN):
+1. `mkdir /home/claude/bN && cd /home/claude/bN && cp ../kit3/build/{index.html,package.json} . && ln -s ../kit3/build/node_modules node_modules`
+2. Character: same egg-head hero every video (white egg head, brown short hair #6e4426, half-lidded
+   attitude face, bean body, noodle limbs) in a NEW detailed costume from the script's COSTUMES section
+   (write a COSTUMES-style entry: headwear + 5–8 parts + prop; never reuse the last few videos' costumes).
+   The mocker gets his own role costume and a different hair/face so he reads as a different person.
+3. Write `shots.js` (one function per shot returning {scene, camera, bloom:[strength,radius,threshold], update(t)};
+   see `test_tail.js` venusShot and `part_core.js`/`part_more.js` for set, rig, kf() camera and pose examples).
+   In every update call `lipSync(t, hero, mocker)` (from part_speak.js) so the right mouth moves.
+   Sets must be full of textured props with foreground/middle/background depth.
+4. VO: `python3 ../kit3/tools/vo_env.py /home/claude/vo/NAME.mp3 vo_env.js 30 speakers.json`
+5. Tail: write tail.json {build, end (VO length + 0.6), fade (end − 0.4), words, trans, shots, hud, fx} and run
+   `python3 ../kit3/tools/make_tail3.py tail.json` (writes part_head.js with END and part_tail.js).
+6. Assemble: `K=../kit3/build; cat part_head.js $K/part_char.js $K/part_costumes.js $K/part_core.js $K/part_speak.js costumes.js shots.js part_tail.js > film.js && node --check film.js`
+7. Render: `BUILD=/home/claude/bN PORT=88xx FILM_END=<end> python3 ../kit3/tools/render.py <scale> "t1,t2"|all|range:a:b <outdir>`
+   (0.35-scale stills of every shot first, fix, then full render in the background with nohup).
+8. Audio: tools/audio_lib.py (as before) → X_music.wav / X_sfx.wav; finish with tools/finish.sh (absolute output path).
+QUALITY GATE: never go render → mix → encode → upload while anything is wrong or unfinished. If a problem
+can't be fixed, do NOT upload or schedule that video; report exactly what failed.
+
 ## Render, audio, finish
 Stills: `BUILD=/home/claude/buildN PORT=88xx FILM_END=<END> python3 tools/render2.py 0.35 "t1,t2,..." /tmp/stills`
 Full:   `BUILD=... PORT=... FILM_END=... SHOT_STARTS=<comma list of shot starts> python3 tools/render2.py 1 all /home/claude/frames_N`
