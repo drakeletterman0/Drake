@@ -84,3 +84,4 @@ at that time. Then append the date to `schedule_log.txt` and titles to `topics_u
 - 9:16 is narrow (horizontal FOV ≈ 0.56 × vertical): keep the character within ~12° of the look direction.
 - A sky sphere has radius ~950; large background props must be inside it.
 - tools/vo_fetch.sh STATUSFILE NAME BUILDDIR downloads a voiceover + words.json from a saved creative_get_flow_run_status result.
+- finish.sh: give the output MP4 as an ABSOLUTE path (the script cds into a work folder).

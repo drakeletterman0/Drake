@@ -1,0 +1,35 @@
+
+// ================================================================ HUMMINGBIRD WORLD (you are tiny: bird body ~6 units long)
+function makeBird() { const g = new THREE.Group(); const body = new THREE.Group(); g.add(body);
+  const back = M(new THREE.SphereGeometry(1.4, 32, 24), toon('#2fa86a', { emissive: new THREE.Color(0.03, 0.12, 0.06) })); back.scale.set(2.0, 1.0, 1.0); body.add(back);
+  const belly = M(new THREE.SphereGeometry(1.3, 32, 24), toon('#eef0e8'), 0.1, -0.35, 0); belly.scale.set(1.8, 0.8, 0.9); body.add(belly);
+  const head = M(new THREE.SphereGeometry(1.0, 32, 24), toon('#2fa86a', { emissive: new THREE.Color(0.03, 0.12, 0.06) }), 2.4, 0.7, 0); body.add(head);
+  const throat = M(new THREE.SphereGeometry(0.75, 24, 16), toon('#d8203a', { emissive: new THREE.Color(0.2, 0.0, 0.02) }), 2.75, 0.15, 0); throat.scale.set(1, 0.9, 1.05); body.add(throat);
+  const beak = M(new THREE.ConeGeometry(0.14, 3.6, 12), toon('#2b2d33'), 4.9, 0.75, 0); beak.rotation.z = -Math.PI / 2 - 0.05; body.add(beak);
+  [-0.62, 0.62].forEach(z => { body.add(M(new THREE.SphereGeometry(0.2, 12, 8), toon('#111'), 3.0, 1.0, z)); body.add(M(new THREE.SphereGeometry(0.07, 8, 6), toon('#ffffff'), 3.1, 1.08, z * 1.12)); });
+  const tail = new THREE.Group(); for (let i = -2; i <= 2; i++) { const f = M(BOX(1.8, 0.08, 0.35), toon(i % 2 ? '#1e7a4a' : '#2b2d33'), -0.9, 0, i * 0.22); f.rotation.y = i * 0.12; tail.add(f); } tail.position.set(-2.4, -0.1, 0); tail.rotation.z = 0.25; body.add(tail);
+  const wingShape = new THREE.Shape(); wingShape.moveTo(0, 0); wingShape.quadraticCurveTo(1.2, 1.2, 0.8, 5.6); wingShape.quadraticCurveTo(0.1, 5.8, -0.6, 4.2); wingShape.quadraticCurveTo(-0.7, 2, 0, 0);
+  const wg = new THREE.ShapeGeometry(wingShape, 12); const wings = [], blurs = [];
+  [-1, 1].forEach(side => { const piv = new THREE.Group(); piv.position.set(0.5, 0.9, side * 0.8); const w = M(wg, toon('#3a4a40', { side: THREE.DoubleSide })); w.rotation.x = side * -Math.PI / 2; piv.add(w); body.add(piv); wings.push({ piv, side });
+    const fan = M(new THREE.CircleGeometry(5.6, 32, -0.9, 1.8), new THREE.MeshBasicMaterial({ color: 0xcfe0d8, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false })); fan.rotation.x = side * -Math.PI / 2; fan.rotation.y = Math.PI / 2; fan.userData.noInk = true; piv.add(fan); blurs.push(fan); });
+  const heart = M(new THREE.SphereGeometry(0.55, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 0.15, 0.25), transparent: true, opacity: 0, depthTest: false }), 1.3, 0.1, 0); heart.renderOrder = 10; heart.userData.noInk = true; body.add(heart);
+  ink(body); g.userData = { body, wings, blurs, heart, head, flap(t, fast = 1) { wings.forEach(({ piv, side }, i) => { const a = fast > 0.5 ? Math.sin(t * 70 * 2 * Math.PI / 6) * 0.9 : Math.sin(t * 6) * 0.9; piv.rotation.x = side * a; piv.rotation.z = 0.25; }); blurs.forEach(b => b.material.opacity = fast > 0.5 ? 0.18 : 0); } }; return g; }
+function rider(scene) { const you = makeChar(YOU, 1.7); scene.add(you.group); tintChar(you, 0.9); return you; }
+function placeRider(bird, you, t) { const p = new THREE.Vector3(0.0, 1.35, 0); bird.updateMatrixWorld(true); bird.userData.body.localToWorld(p); you.group.position.copy(p); }
+// flowers
+function trumpetFlower(col, s = 1) { const g = new THREE.Group(); const pts = []; for (let i = 0; i <= 14; i++) { const k = i / 14; pts.push(new THREE.Vector2(0.25 + 1.8 * Math.pow(k, 2.2), k * 4)); } const bell = M(new THREE.LatheGeometry(pts, 24), toon(col, { side: THREE.DoubleSide })); bell.rotation.z = Math.PI / 2 + 0.3; g.add(bell);
+  const stem = M(new THREE.CylinderGeometry(0.2, 0.25, 30, 8), toon('#3f7a3a'), 0.6, -15, 0); g.add(stem); const leaf = M(new THREE.SphereGeometry(2, 12, 8), toon('#4f8f45'), 1.8, -8, 0.8); leaf.scale.set(1.4, 0.2, 0.6); leaf.rotation.z = 0.5; g.add(leaf); g.scale.setScalar(s); ink(g); return g; }
+function gardenScene(o = {}) { const scene = new THREE.Scene(); const camera = newCam(o.fov || 50); daySky(scene); scene.fog = new THREE.Fog(0xcfe8ff, 80, 600);
+  scene.add(new THREE.HemisphereLight(0xfff8e8, 0x4a6a3a, 1.25)); const sun = new THREE.DirectionalLight(0xfff0d8, 1.5); sun.position.set(60, 120, 80); scene.add(sun);
+  const ground = M(new THREE.PlaneGeometry(2000, 2000), toon('#ffffff', { map: grassTex })); ground.rotation.x = -Math.PI / 2; ground.position.y = -40; ground.userData.noInk = true; scene.add(ground);
+  const fl = new THREE.Group(); const R = rng(o.seed || 3); const cols = ['#e0142c', '#ff7a2a', '#ff4a8a', '#ffd23a', '#b04ad8'];
+  for (let i = 0; i < 28; i++) { const f = trumpetFlower(cols[i % 5], 0.8 + R() * 0.8); f.position.set((R() - 0.5) * 160, -10 + R() * 14, -20 - R() * 160); f.rotation.y = R() * 6; fl.add(f); }
+  for (let i = 0; i < 30; i++) { const b = M(new THREE.IcosahedronGeometry(8 + R() * 14, 1), toon(['#3f7a3a', '#4f8f45', '#2f6a32'][i % 3]), (R() - 0.5) * 400, -40 + R() * 10, -60 - R() * 300); fl.add(b); }
+  ink(fl); scene.add(fl); const main = trumpetFlower('#e0142c', 1.4); main.position.set(14, 0, 0); main.rotation.y = Math.PI; scene.add(main);
+  const bird = makeBird(); scene.add(bird); const you = rider(scene); return { scene, camera, bird, you, main, sun }; }
+function oceanScene(o = {}) { const scene = new THREE.Scene(); const camera = newCam(o.fov || 52); const sk = canvasTex(4, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); if (o.night) { gr.addColorStop(0, '#0a1030'); gr.addColorStop(0.7, '#2a2a5a'); gr.addColorStop(1, '#6a4a6a'); } else { gr.addColorStop(0, '#3a7bd5'); gr.addColorStop(0.6, '#f0a868'); gr.addColorStop(1, '#ffd890'); } g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const s = M(new THREE.SphereGeometry(1800, 32, 16), new THREE.MeshBasicMaterial({ map: sk, side: THREE.BackSide, fog: false, depthWrite: false })); s.userData.noInk = true; scene.add(s); if (o.night) { const st = starField(800, 1600, 5, 3, 1); scene.add(st); }
+  scene.fog = new THREE.Fog(o.night ? 0x2a2a5a : 0xf0c090, 200, 1600); scene.add(new THREE.HemisphereLight(o.night ? 0x8aa0ff : 0xffe0c0, 0x204060, o.night ? 0.7 : 1.2)); const d = new THREE.DirectionalLight(o.night ? 0xb0c0ff : 0xffd0a0, o.night ? 0.6 : 1.3); d.position.set(-100, 80, -200); scene.add(d);
+  const og = new THREE.PlaneGeometry(4000, 4000, 100, 100); og.rotateX(-Math.PI / 2); const base = og.attributes.position.array.slice(); const ocean = M(og, new THREE.MeshToonMaterial({ color: o.night ? 0x1a2a5a : 0x2a7ab8, gradientMap: toonGrad, emissive: new THREE.Color(0.02, 0.06, 0.12) })); ocean.position.y = -60; ocean.userData.noInk = true; scene.add(ocean);
+  const cl = clouds(scene, 18, 9, 10); cl.scale.setScalar(3); cl.position.y = -20;
+  const bird = makeBird(); scene.add(bird); const you = rider(scene); return { scene, camera, bird, you, upd(t) { const p = og.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const x = base[i], z = base[i + 2]; p[i + 1] = 1.2 * Math.sin(x * 0.02 + t) + 0.9 * Math.sin(z * 0.03 - t * 1.2); } og.attributes.position.needsUpdate = true; og.computeVertexNormals(); } }; }

@@ -13,6 +13,7 @@ def env(n, a, r):
 def put(buf, sig, at, gain=1.0):
     i = int(at * SR)
     if i < 0: sig = sig[-i:]; i = 0
+    if i >= len(buf): return
     j = min(len(buf), i + len(sig)); buf[i:j] += sig[:j - i] * gain
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
 def hp(x, f, o=2): return sosfilt(butter(o, f, 'high', fs=SR, output='sos'), x)
