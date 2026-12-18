@@ -26,10 +26,10 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
 ## Rules from the channel owner (always follow)
 1. Topic must be different from every Short already posted. Check `topics_used.txt` here AND the
    channel's titles (Windsor get_data connector youtube, fields video_title, date_preset last_2years).
-   Research viral story topics on the web before choosing (since Dec 18, 2026 the channel uses the
-   storyteller-cartoon style: a character does something strange that everyone mocks, and it works
-   because of a real trick of science or common sense the viewer already half knows).
-2. Always use the standing storyteller script prompt (below). The old What-If prompt is retired.
+   Research viral What-If topics on the web before choosing.
+2. Always use the standing What-If script prompt (below). (Dec 18, 2026: the owner tried a
+   "storyteller cartoon" prompt and switched BACK to the What-If prompt the same day. The storyteller
+   prompt is kept further down for reference only — do not use it.)
 3. Every video hyper-detailed: rich backgrounds and characters, toon style with black ink outlines,
    camera always moving, zoom/whip/sweep transitions between places, good face reactions.
 4. Fix every problem before posting: render 0.35-scale stills of every shot, look at them, fix
@@ -45,7 +45,28 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
    to ~1.15x). Set END = VO length + 0.5 and keep END ≤ 59.5. Check the final MP4 with ffprobe before
    upload; if it is 60 s or longer, shorten the script and redo the voiceover (QUALITY GATE).
 
-## Standing storyteller script prompt (since Dec 18, 2026)
+## Standing What-If script prompt (in use)
+Write a YouTube Short script for my "What If" series. TOPIC: What if [IDEA]?
+FORMAT: first line is the What-If question. Second-person "you" narration, short punchy lines
+(one idea per line, ~5–12 words). Under 55 seconds read aloud (~130 words max). Main character
+alone the whole time trying things with the power or situation; no side characters, friends or
+family. No call-to-action ending. Every line one clear visual moment, simple to animate.
+OPEN AND CLOSE LOOPS (most important): every line answers the previous line's question AND opens
+a new one. Never a purely descriptive line. First 10 seconds need at least 2 loops (a surprising
+twist right after the question). Escalate. Close the final loop with a satisfying or surprising
+payoff in the last 1–2 lines, not a summary.
+OUTPUT: the script one line per row; next to each line in brackets the question it leaves
+the viewer asking; a one-word visual idea per line in parentheses. Check every line against
+the loop rule before finishing.
+
+### How the pipeline uses it (with kit v3)
+- Title = the What-If question + #shorts. One voice: Roger, one take (vo_concat.py with a single N: segment
+  still works and fits timing). No mocker, no side characters.
+- The egg-head hero wears a NEW detailed costume that fits the topic (kit3 rules); he can lip-sync lines
+  where he's on camera talking (lipSync(t, hero) with no mocker).
+- Finished video must still be UNDER 60 SECONDS (rule 8).
+
+## (Reference only, NOT in use) storyteller script prompt
 Write a YouTube Shorts script in a "storyteller cartoon" style. Topic: ___
 
 FORMAT
