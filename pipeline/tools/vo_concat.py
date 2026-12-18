@@ -2,12 +2,12 @@
 # tighten long pauses, and fit it to the 55-65 s target.
 # usage: python3 vo_concat.py NAME BUILDDIR SPEAKER:STATUSFILE [SPEAKER:STATUSFILE ...]   (in script order)
 # SPEAKER is N (narrator) or M (mocker). Each STATUSFILE is a saved creative_get_flow_run_status result.
-# Env: MAX_SEC (default 64) — if longer after tightening, speed up with atempo (max 1.2).
+# Env: MAX_SEC (default 58.8, so the finished Short stays under 60 s) — if longer after tightening, speed up with atempo (max 1.2).
 # Writes /home/claude/vo/NAME.mp3, BUILDDIR/words.json ([text,start]) and BUILDDIR/speakers.json [[start,end,'N'|'M'],...].
 # Audio-direction tags like [excited] are dropped from the word list.
 import json, subprocess, sys, os, numpy as np
 name, bdir, segs = sys.argv[1], sys.argv[2], sys.argv[3:]
-SR = 44100; GAP_SEG = 0.16; CAP = 0.20; CAP_DOTS = 0.34; MAX_SEC = float(os.environ.get('MAX_SEC', '64.5'))
+SR = 44100; GAP_SEG = 0.16; CAP = 0.20; CAP_DOTS = 0.34; MAX_SEC = float(os.environ.get('MAX_SEC', '58.8'))  # final Short must be under 60 s
 os.makedirs(bdir, exist_ok=True); os.makedirs('/home/claude/vo/parts', exist_ok=True)
 def pcm(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -44,7 +44,9 @@ import wave
 with wave.open(tmp, 'wb') as wv:
     wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR); wv.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
 f = 1.0
-if dur > MAX_SEC: f = min(1.22, dur / (MAX_SEC - 0.5))
+if dur > MAX_SEC:
+    f = dur / (MAX_SEC - 0.3)
+    if f > 1.2: print('WARNING: voiceover %.1fs is too long to fit under 60 s at a natural speed - shorten the script' % dur); f = 1.2
 af = ['-af', 'atempo=%.4f' % f] if f > 1.001 else []
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp] + af + ['-c:a', 'libmp3lame', '-b:a', '160k', '/home/claude/vo/%s.mp3' % name], check=True)
 words = [[w, round(s / f, 3)] for w, s in words]; spk = [[round(a / f, 3), round(b / f, 3), w] for a, b, w in spk]

@@ -39,6 +39,11 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
 5. Never ask the owner for approval — he approves everything. Just do it and report.
 6. Post 4 a day (since Dec 19, 2026) at the best times: 10:20 AM, 12:40 PM, 3:20 PM, 5:30 PM America/Denver.
 7. Give scripts in code blocks when reporting.
+8. HARD RULE (owner, Dec 18 2026): every finished Short must be UNDER 60 SECONDS (final MP4 length,
+   tail and fade included). This overrides the "200–240 words / 55–65 s" line in the script prompt:
+   write storyteller scripts at ~170–190 words (Roger reads ~3 words/s raw; vo_concat may speed up
+   to ~1.15x). Set END = VO length + 0.5 and keep END ≤ 59.5. Check the final MP4 with ffprobe before
+   upload; if it is 60 s or longer, shorten the script and redo the voiceover (QUALITY GATE).
 
 ## Standing storyteller script prompt (since Dec 18, 2026)
 Write a YouTube Shorts script in a "storyteller cartoon" style. Topic: ___
