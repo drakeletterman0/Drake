@@ -92,8 +92,10 @@ lines is one take, each quoted mocker line is its own take. Generate every take 
 `creative_generate_speech` (model `eleven_v4`, generations_count 1), save each
 `creative_get_flow_run_status` result to a file, then join them:
 `python3 tools/vo_concat.py NAME /home/claude/buildN N:status1.json M:status2.json N:status3.json ...`
-→ /home/claude/vo/NAME.mp3, buildN/words.json and buildN/speakers.json. Target 55–65 s; if it runs
-over 65 s, speed it with ffmpeg atempo (≤1.05) and divide all timings by the same factor.
+→ /home/claude/vo/NAME.mp3, buildN/words.json and buildN/speakers.json. vo_concat drops [tags] from the
+words, tightens long pauses and, if still over ~64 s, speeds the whole VO up (atempo ≤ 1.22) and rescales
+all timings. Roger reads ~240 words in ~80 s raw, so expect ~1.2x. Cost: ~650 credits per video.
+Audio tags like [excited], [sarcastic], [smug], [laughs] at the start of a take work well with eleven_v4.
 (Old single-voice method, kept for reference:)
 ElevenLabs `creative_generate_speech`: voice Roger (voice_id `CwhRBWXzGAHq8TQ4Fs17`), model
 `eleven_v4`, generations_count 1. Get MP3 URL + word timings with `creative_get_flow_run_status`
