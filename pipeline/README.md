@@ -69,9 +69,18 @@ Finish: `bash tools/finish.sh X vo/X.mp3 /home/claude/frames_N <END> "/home/clau
 (target −14 LUFS, true peak ≤ −1.5, under ~16 MB).
 
 ## Upload
-Copy the MP4 to `videos/<slug>.mp4` in this repo, commit, push. Then Windsor
+Copy the MP4 to `videos/<slug>.mp4` in this repo, commit, push (retry the push if GitHub answers 500). Then Windsor
 `youtube_upload_video`: account 219253, video_url
-`https://raw.githubusercontent.com/drakeletterman0/Drake/main/videos/<slug>.mp4`, title, description
+`https://raw.githubusercontent.com/drakeletterman0/Drake/<commit sha from git rev-parse HEAD>/videos/<slug>.mp4` (use the commit sha, not main: a main URL fetched too early gets a cached 404), title, description
 (+ `#shorts #whatif ...`), tags, category_id 27, made_for_kids false, privacy_status private,
 publish_at `<date>T10:20:00-07:00` / `T12:40:00-07:00` / `T15:20:00-07:00` / `T17:30:00-07:00`. YouTube makes it public
 at that time. Then append the date to `schedule_log.txt` and titles to `topics_used.txt`, commit, push.
+
+## Lessons learned (check these on stills)
+- Call `obj.updateMatrixWorld(true)` before `localToWorld` when placing the character on a rotated object.
+- Custom geometry: check face winding (wrong winding = invisible/black surfaces); mirrored groups (scale -1) flip it again.
+- Keep particles, bubbles, debris and cloud blobs out of a ~3-unit radius around the camera, or they flash across the screen.
+- Lightning / flashes: use a smooth envelope over ~0.1-0.2 s, never on-off frame toggles (strobing).
+- 9:16 is narrow (horizontal FOV ≈ 0.56 × vertical): keep the character within ~12° of the look direction.
+- A sky sphere has radius ~950; large background props must be inside it.
+- tools/vo_fetch.sh STATUSFILE NAME BUILDDIR downloads a voiceover + words.json from a saved creative_get_flow_run_status result.

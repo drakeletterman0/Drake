@@ -1,0 +1,6 @@
+{"words": "/home/claude/build10/words.json", "out": "/home/claude/build10/tail.js", "fade": 43.4,
+ "trans": [[3.36,"zoom"],[6.72,"whip"],[9.36,"sweep"],[12.96,"zoomout"],[16.88,"zoom"],[21.2,"zoom"],[23.76,"whip"],[27.36,"zoomout"],[29.76,"sweep"],[32.56,"zoom"],[36.8,"sweep"],[39.92,"zoomout"]],
+ "shots": [[0,3.36,"M1"],[3.36,6.72,"M2"],[6.72,9.36,"M3"],[9.36,12.96,"M4"],[12.96,16.88,"M5"],[16.88,21.2,"M6"],[21.2,23.76,"M7"],[23.76,27.36,"M8"],[27.36,29.76,"M9"],[29.76,32.56,"M10"],[32.56,36.8,"M11"],[36.8,39.92,"M12"],[39.92,"END","M13"]],
+ "hi": "moon|earth|bigger|tides|waves|weird|gravity|cracks|billions|rings|saturn|glowing|shooting",
+ "hud": "  if (t >= 3.6 && t < 6.65) { const n = Math.min(5, 1 + Math.floor((t - 3.36) / 0.8)); label(t, 3.6, 6.65, 'MOON SIZE', 'NIGHT ' + n, 'rgba(170,200,255,0.95)'); }\n  label(t, 9.9, 12.9, 'WAVE HEIGHT', '100s OF FEET', 'rgba(110,198,255,0.95)');\n  label(t, 18.0, 21.1, 'ROCHE LIMIT', '≈ 6,000 MILES', 'rgba(255,110,110,0.95)');\n  burst(t, 24.4, 25.9, 'KRAKK!', '#e0142c', 0.5, 0.2);\n  label(t, 30.4, 32.5, 'EARTH NOW HAS', 'RINGS', 'rgba(255,220,150,0.95)');",
+ "fx": "  if (t >= 24.4 && t < 24.7) { ctx.fillStyle = `rgba(255,235,200,${0.6 * (1 - (t - 24.4) / 0.3)})`; ctx.fillRect(0, 0, RW, RH); }"}

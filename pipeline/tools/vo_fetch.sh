@@ -1,0 +1,2 @@
+# usage: vo_fetch.sh STATUSFILE NAME BUILDDIR
+f=$1; jq -r .all_completed $f; curl -sL -o /home/claude/vo/$2.mp3 "$(jq -r '.generation_links[0].download_url' $f)"; ffprobe -v error -show_entries format=duration -of csv=p=0 /home/claude/vo/$2.mp3; mkdir -p $3; jq -c '[.media[0].words[] | select(.type=="word") | [.text, .start]]' $f > $3/words.json; jq -r '[.media[0].words[] | select(.type=="word") | "\(.start|tostring|.[0:5]) \(.text)"] | join("  ")' $f
