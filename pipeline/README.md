@@ -26,8 +26,10 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
 ## Rules from the channel owner (always follow)
 1. Topic must be different from every Short already posted. Check `topics_used.txt` here AND the
    channel's titles (Windsor get_data connector youtube, fields video_title, date_preset last_2years).
-   Research viral What-If topics on the web before choosing.
-2. Always use the standing What-If script prompt (below).
+   Research viral story topics on the web before choosing (since Dec 18, 2026 the channel uses the
+   storyteller-cartoon style: a character does something strange that everyone mocks, and it works
+   because of a real trick of science or common sense the viewer already half knows).
+2. Always use the standing storyteller script prompt (below). The old What-If prompt is retired.
 3. Every video hyper-detailed: rich backgrounds and characters, toon style with black ink outlines,
    camera always moving, zoom/whip/sweep transitions between places, good face reactions.
 4. Fix every problem before posting: render 0.35-scale stills of every shot, look at them, fix
@@ -38,25 +40,65 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
 6. Post 4 a day (since Dec 19, 2026) at the best times: 10:20 AM, 12:40 PM, 3:20 PM, 5:30 PM America/Denver.
 7. Give scripts in code blocks when reporting.
 
-## Standing What-If script prompt
-Write a YouTube Short script for my "What If" series. TOPIC: What if [IDEA]?
-FORMAT: first line is the What-If question. Second-person "you" narration, short punchy lines
-(one idea per line, ~5–12 words). Under 55 seconds read aloud (~130 words max). Main character
-alone the whole time trying things with the power or situation; no side characters, friends or
-family. No call-to-action ending. Every line one clear visual moment, simple to animate.
-OPEN AND CLOSE LOOPS (most important): every line answers the previous line's question AND opens
-a new one. Never a purely descriptive line. First 10 seconds need at least 2 loops (a surprising
-twist right after the question). Escalate. Close the final loop with a satisfying or surprising
-payoff in the last 1–2 lines, not a summary.
-OUTPUT: the script one line per row; next to each line in brackets the question it leaves
-the viewer asking; a one-word visual idea per line in parentheses. Check every line against
-the loop rule before finishing.
+## Standing storyteller script prompt (since Dec 18, 2026)
+Write a YouTube Shorts script in a "storyteller cartoon" style. Topic: ___
+
+FORMAT
+- 200–240 words, about 55–65 seconds read at a fast, natural pace.
+- Told like a kid excitedly telling a friend a crazy story. Short lines, one idea each, 5–14 words.
+- No dates, no titles, at most one name. Plain words a 12-year-old gets instantly.
+
+BEATS (in this order)
+1. HOOK (0–3s, max 14 words): open on a strange action with the reason hidden. No intro, no setup.
+2. SETUP (3–12s): who, where, ONE exact number, and what's at stake.
+3. THE MOCKER (12–20s): someone mocks the main character with ONE short sarcastic line in quotes.
+   The main character stays calm and does NOT explain himself.
+4. ESCALATION (20–40s): it gets weirder 3 times. The mocker gets cockier each time.
+5. "YOU SEE," (once only): explain the trick in 3–5 short lines using an everyday thing the viewer
+   already knows (blowing on soup, shaking a soda can, etc.).
+6. PAYOFF (last ~10s): SHOW it, don't explain it. It lands on the mocker.
+   The final line is the biggest reveal. No moral, no summary, no call to action.
+7. LOOP: the last line should lead naturally back into the first line when the Short replays.
+
+RULES
+- Every line must make the viewer want the next one. Rewrite any line that only describes.
+- Every line must be one clear, simple visual moment that's easy to animate.
+- The main character tells the story on camera and lip-syncs the narration, so write it in his voice.
+  Mark quoted lines from other characters so their mouths move instead.
+
+OUTPUT
+1. The script, one line per row, each tagged with its beat: [HOOK] [SETUP] [MOCKER] [ESCALATE 1/2/3] [YOU SEE] [PAYOFF]
+2. Next to each line: who speaks (NARRATOR / MOCKER), the main character's expression
+   (smug, wow, grin, sideeye, nervous, confident, focus, scream...), and a short visual idea.
+3. COSTUMES: describe a detailed costume for the main character that fits this story
+   (headwear + 5–8 details like collar, buttons, belt, pockets, patches, name tag + one prop),
+   and one role costume for the mocker.
+4. Word count and estimated read time.
+Before finishing, check every line against the beats and rules and fix any that break them.
+
+### How the pipeline uses it
+- The video title is the HOOK idea as a curiosity title (e.g. "He Blew On The Lake… And Won"), plus #shorts.
+- Build BOTH characters with full costumes from the COSTUMES section (headwear, collar, buttons, belt,
+  pockets, patches, name tag, prop) — hyper-detailed, toon + ink outlines. The mocker gets his role costume.
+- The narrator (main character) faces camera and talks (kind 'talk', expression from the script) on his
+  lines; on MOCKER lines the mocker's mouth moves and the main character keeps his calm/sideeye look.
+  Use BUILDDIR/speakers.json (from vo_concat.py) to switch whose mouth moves.
+- Expressions per line come from the script table. Visual idea per line = one shot or a beat inside a shot.
 
 ## Voiceover
+Storyteller videos have two voices. Narrator = Roger (`CwhRBWXzGAHq8TQ4Fs17`); mocker = Posh Josh
+(`NXaTw4ifg0LAguvKuIwZ`, smug British). Split the script into segments in order: each run of narrator
+lines is one take, each quoted mocker line is its own take. Generate every take with
+`creative_generate_speech` (model `eleven_v4`, generations_count 1), save each
+`creative_get_flow_run_status` result to a file, then join them:
+`python3 tools/vo_concat.py NAME /home/claude/buildN N:status1.json M:status2.json N:status3.json ...`
+→ /home/claude/vo/NAME.mp3, buildN/words.json and buildN/speakers.json. Target 55–65 s; if it runs
+over 65 s, speed it with ffmpeg atempo (≤1.05) and divide all timings by the same factor.
+(Old single-voice method, kept for reference:)
 ElevenLabs `creative_generate_speech`: voice Roger (voice_id `CwhRBWXzGAHq8TQ4Fs17`), model
 `eleven_v4`, generations_count 1. Get MP3 URL + word timings with `creative_get_flow_run_status`
 (save to file; `.media[0].words[] | select(.type=="word") | [.text,.start]` → words.json;
-download `.generation_links[0].download_url` with curl). If the VO is over 55 s, speed it with
+download `.generation_links[0].download_url` with curl). If the VO is too long, speed it with
 ffmpeg atempo (≤1.05) and divide the word timings by the same factor.
 
 ## Render, audio, finish
