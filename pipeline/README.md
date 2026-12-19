@@ -147,7 +147,9 @@ Per video (build dir /home/claude/bN):
 4. VO: `python3 ../kit3/tools/vo_env.py /home/claude/vo/NAME.mp3 vo_env.js 30 speakers.json`
 5. Tail: write tail.json {build, end (VO length + 0.6), fade (end − 0.4), words, trans, shots, hud, fx} and run
    `python3 ../kit3/tools/make_tail3.py tail.json` (writes part_head.js with END and part_tail.js).
-6. Assemble: `K=../kit3/build; cat part_head.js $K/part_char.js $K/part_costumes.js $K/part_core.js $K/part_speak.js costumes.js shots.js part_tail.js > film.js && node --check film.js`
+6. Assemble: `K=../kit3/build; cat part_head.js $K/part_char.js $K/part_costumes.js $K/part_core.js $K/part_speak.js $K/part_lib.js shots.js part_tail.js > film.js && node --check film.js`
+   (part_lib.js = shared helpers: box, camK, makeSpray, skyDome, spaceSky, sunLight, newScene, shotW, hudTag, hudBurst. Easing helpers that exist: ease, easeOut, clamp, lerp, kf, S_ — there is NO easeIn.)
+   Examples of full What-If builds with kit v3: pipeline/examples/saturn, mercury, soda, pyramid.
 7. Render: `BUILD=/home/claude/bN PORT=88xx FILM_END=<end> python3 ../kit3/tools/render.py <scale> "t1,t2"|all|range:a:b <outdir>`
    (0.35-scale stills of every shot first, fix, then full render in the background with nohup).
 8. Audio: tools/audio_lib.py (as before) → X_music.wav / X_sfx.wav; finish with tools/finish.sh (absolute output path).

@@ -1,0 +1,5 @@
+{"build": "/home/claude/b23", "end": 46.1, "fade": 45.7, "words": "/home/claude/b23/words.json",
+ "trans": [[3.48,"zoom"],[7.0,"zoom"],[10.82,"zoomout"],[15.11,"whip"],[17.77,"zoom"],[20.17,"zoomout"],[24.2,"zoom"],[26.62,"sweep"],[29.3,"zoom"],[32.87,"whip"],[36.11,"zoomout"],[39.0,"sweep"],[42.14,"zoom"]],
+ "shots": [[0,3.48,"SO1"],[3.48,7.0,"SO2"],[7.0,10.82,"SO3"],[10.82,15.11,"SO4"],[15.11,17.77,"SO5"],[17.77,20.17,"SO6"],[20.17,24.2,"SO7"],[24.2,26.62,"SO8"],[26.62,29.3,"SO9"],[29.3,32.87,"SO10"],[32.87,36.11,"SO11"],[36.11,39.0,"SO12"],[39.0,42.14,"SO13"],[42.14,"END","SO14"]],
+ "hud": "  hudBurst(t, 3.9, 5.0, 'SPLASH!', '#5a2a0e', 0.5, 0.2);\n  hudTag(t, 12.4, 15.0, 'INVISIBLE GAS', 'CO₂', '#ff8a6a');\n  hudTag(t, 15.4, 17.7, 'BUBBLES NEED A', 'ROUGH SPOT', '#ffd9a0');\n  hudBurst(t, 25.4, 26.6, 'LIFT OFF!', '#2f8f6a', 0.5, 0.2);\n  hudBurst(t, 29.3, 30.4, 'POP!', '#c8402e', 0.5, 0.2);\n  hudTag(t, 39.6, 42.1, 'SCIENTISTS CALL IT', 'THE DANCING RAISIN', '#ffd23a');\n  hudTag(t, 42.6, 46.1, 'OFFICIALLY A', 'HUMAN RAISIN 🏅', '#ffd23a');",
+ "fx": ""}
