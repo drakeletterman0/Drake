@@ -48,6 +48,16 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
    sweeping drone moves; POV; split screens; top-down; slow-mo), shot count and pacing, HUD/graphic style,
    music feel and SFX, and the costume. Never reuse a hook pattern twice in a row (e.g. not two
    "What if you shrank down and…" in a row). In the report, say in one line how each video differs.
+11. HIGHER EFFORT (owner, Dec 19 2026): with only 2 a day, spend about twice the effort on each video:
+   - every set dense with props in foreground, middle and background, real textures, weather/particles/
+     light effects, and at least one big "wow" set-piece moment per video;
+   - more shots (14–20) with real character animation in each (walks, jumps, reactions, props used),
+     secondary motion (dust, debris, cloth, sparkles) and a moving camera with variety;
+   - a second polish pass: after the first stills pass, render a still every ~1.5 s of the WHOLE video
+     at 0.5 scale, review every one, and fix anything weak (empty corners, flat lighting, dull framing,
+     unreadable HUD, hero too small) before the full render; after the full render, review a contact
+     sheet every 1 s;
+   - richer sound: a distinct music feel per video and an SFX on every on-screen action.
 8. HARD RULE (owner, Dec 18 2026): every finished Short must be UNDER 60 SECONDS (final MP4 length,
    tail and fade included). What-If scripts (~130 words) fit easily; Roger reads ~3 words/s raw and
    vo_concat may speed up to ~1.15x if needed. Set END = VO length + 0.5 and keep END ≤ 59.5. Check the final MP4 with ffprobe before
