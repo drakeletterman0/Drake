@@ -39,6 +39,15 @@ Do NOT name shot functions V3 (clashes with helper V3 in common.js) — prefix s
 5. Never ask the owner for approval — he approves everything. Just do it and report.
 6. Post 4 a day (since Dec 19, 2026) at the best times: 10:20 AM, 12:40 PM, 3:20 PM, 5:30 PM America/Denver.
 7. Give scripts in code blocks when reporting.
+9. (Owner, Dec 19 2026) 2 SHORTS A DAY (12:40 PM and 5:30 PM America/Denver), not 4.
+10. HARD RULE (owner, Dec 19 2026): every video must be its own thing, NEVER a template of another video.
+   Before building, read pipeline/examples and topics_used.txt and make each new video clearly different from
+   the recent ones AND from the other video that day in: subject area (don't do two space / two "shrink" /
+   two body videos close together), setting and color palette, set pieces and props (write new builders;
+   don't copy-paste a previous world or shot list), camera language (e.g. one locked-off and handheld, one
+   sweeping drone moves; POV; split screens; top-down; slow-mo), shot count and pacing, HUD/graphic style,
+   music feel and SFX, and the costume. Never reuse a hook pattern twice in a row (e.g. not two
+   "What if you shrank down and…" in a row). In the report, say in one line how each video differs.
 8. HARD RULE (owner, Dec 18 2026): every finished Short must be UNDER 60 SECONDS (final MP4 length,
    tail and fade included). What-If scripts (~130 words) fit easily; Roger reads ~3 words/s raw and
    vo_concat may speed up to ~1.15x if needed. Set END = VO length + 0.5 and keep END ≤ 59.5. Check the final MP4 with ffprobe before
